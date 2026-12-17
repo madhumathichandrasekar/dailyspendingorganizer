@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SpendWise - Login</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+  <main class="login-page">
+
+    <section class="brand-panel">
+      <div class="brand">
+        <span class="brand-icon">₹</span>
+        <span>SpendWise</span>
+      </div>
+
+      <div class="brand-content">
+        <p class="eyebrow">DAILY SPENDING ORGANIZER</p>
+        <h1>Make every rupee <span>count.</span></h1>
+        <p class="description">
+          Track your expenses, manage your budgets,
+          and build better spending habits.
+        </p>
+
+        <div class="features">
+          <p>✓ Track your daily expenses</p>
+          <p>✓ Manage your budgets</p>
+          <p>✓ Understand your spending habits</p>
+        </div>
+      </div>
+
+      <p class="footer-text">
+        Take control of your money, one day at a time.
+      </p>
+    </section>
+
+    <section class="form-panel">
+      <div class="login-card">
+
+        <div class="welcome-icon">↗</div>
+        <p class="eyebrow">WELCOME BACK</p>
+        <h2>Login to your account</h2>
+        <p class="subtitle">Enter your details to continue.</p>
+
+        <form id="loginForm">
+
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input
+              type="text"
+              id="username"
+              placeholder="Enter your username"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+
+            <div class="password-box">
+              <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+              >
+              <button type="button" id="togglePassword">
+                Show
+              </button>
+            </div>
+          </div>
+
+          <label class="remember">
+            <input type="checkbox" id="rememberMe">
+            Remember username
+          </label>
+
+          <p id="loginMessage" class="message"></p>
+
+          <button type="submit" id="loginButton">
+            Login <span>→</span>
+          </button>
+
+        </form>
+<p class="register-link">
+  Don't have an account?
+  <a href="register.html">Create Account</a>
+</p>
+        <p class="secure-note">
+          🔒 Your account details are secure.
+        </p>
+
+      </div>
+
+      <p class="copyright">
+        © 2026 SpendWise. All rights reserved.
+      </p>
+    </section>
+
+  </main>
+
+  <script src="login.js"></script>
+</body>
+</html>

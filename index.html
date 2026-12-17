@@ -1,0 +1,427 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>SpendWise | Daily Spending Organizer</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- LOGIN PROTECTION -->
+  <script>
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      window.location.replace("login.html");
+    }
+  </script>
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="logo">
+      <span class="logo-icon">◈</span>
+      <span>SpendWise</span>
+    </div>
+
+    <p class="menu-label">MAIN MENU</p>
+
+    <nav class="navigation">
+      <a class="active" href="#dashboard">▦ Dashboard</a>
+      <a href="#categories">▣ Categories</a>
+      <a href="#addExpense">💸 Add Expense</a>
+      <!-- <a href="#tasks">✓ My Tasks</a> -->
+      <a href="#summary">◷ Budget Summary</a>
+      <a href="#transactions">⇄ Transactions</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-icon">💰</div>
+      <h3>Spend Smart!</h3>
+      <p>Manage your money and achieve your savings goals.</p>
+    </div>
+
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main" id="dashboard">
+
+    <!-- HEADER -->
+    <header class="topbar">
+
+      <div>
+        <p class="muted">WELCOME BACK 👋</p>
+        <h1>My Dashboard</h1>
+        <p class="subtitle">
+          Track your spending. Manage your budget. Save more.
+        </p>
+      </div>
+
+      <div class="header-right">
+        <div class="date" id="today"></div>
+
+        <div class="profile">
+          <span>👤</span>
+        </div>
+
+        <button type="button" onclick="logout()" class="logout-btn">
+          Logout
+        </button>
+      </div>
+
+    </header>
+
+    <!-- WELCOME BANNER -->
+    <section class="welcome-banner">
+
+      <div>
+        <p>YOUR FINANCIAL OVERVIEW</p>
+        <h2>Take control of your money!</h2>
+        <span>Small savings today, bigger dreams tomorrow.</span>
+      </div>
+
+      <div class="banner-icon">💎</div>
+
+    </section>
+
+    <!-- STATISTICS -->
+    <section class="cards">
+
+      <div class="stat-card budget-card">
+        <div class="stat-top">
+          <span>Total Budget</span>
+          <span class="stat-icon">💰</span>
+        </div>
+        <h2 id="totalBudget">₹0.00</h2>
+        <span class="stat-description">Total allocated amount</span>
+      </div>
+
+      <div class="stat-card spent-card">
+        <div class="stat-top">
+          <span>Total Spent</span>
+          <span class="stat-icon">💸</span>
+        </div>
+        <h2 id="totalSpent">₹0.00</h2>
+        <span class="stat-description">Your recorded expenses</span>
+      </div>
+
+      <div class="stat-card remaining-card">
+        <div class="stat-top">
+          <span>Remaining Balance</span>
+          <span class="stat-icon">📈</span>
+        </div>
+        <h2 id="remaining">₹0.00</h2>
+        <span class="stat-description">Available budget</span>
+      </div>
+
+      <div class="stat-card category-stat-card">
+        <div class="stat-top">
+          <span>Categories</span>
+          <span class="stat-icon">📂</span>
+        </div>
+        <h2 id="categoryCount">0</h2>
+        <span class="stat-description">Your spending categories</span>
+      </div>
+
+    </section>
+
+    <!-- CATEGORY SECTION -->
+    <section class="section" id="categories">
+
+      <div class="section-heading">
+        <div>
+          <h2>My Categories</h2>
+          <p class="muted">Organize your spending by category.</p>
+        </div>
+
+        <a href="#addCategory" class="view-link">+ Add Category</a>
+      </div>
+
+      <div class="category-grid" id="categoryCards">
+        <div class="empty-state">
+          <span>📂</span>
+          <p>Loading your categories...</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- CATEGORY MANAGEMENT AND SUMMARY -->
+    <section class="content-grid">
+
+      <!-- ADD CATEGORY FORM -->
+      <div class="panel" id="addCategory">
+
+        <div class="panel-heading">
+          <div>
+            <h2>Create Category</h2>
+            <p class="muted">Set a budget for your expenses.</p>
+          </div>
+          <span class="panel-icon">➕</span>
+        </div>
+
+        <form id="categoryForm">
+
+          <label for="categoryName">Category Name</label>
+          <input
+            id="categoryName"
+            name="categoryName"
+            type="text"
+            placeholder="Example: Food"
+            required
+          >
+
+          <label for="allocatedAmount">Allocated Amount (₹)</label>
+          <input
+            id="allocatedAmount"
+            name="allocatedAmount"
+            type="number"
+            min="0"
+            step="0.01"
+            placeholder="5000"
+            required
+          >
+
+          <label for="description">Description</label>
+          <input
+            id="description"
+            name="description"
+            type="text"
+            placeholder="Monthly food expenses"
+          >
+
+          <button type="submit" class="primary-btn">
+            + Create Category
+          </button>
+
+        </form>
+
+        <p id="message" aria-live="polite"></p>
+
+      </div>
+
+      <!-- BUDGET SUMMARY -->
+      <div class="panel" id="summary">
+
+        <div class="panel-heading">
+          <div>
+            <h2>Budget Summary</h2>
+            <p class="muted">Your budget distribution.</p>
+          </div>
+          <span class="panel-icon">📊</span>
+        </div>
+
+        <div id="summaryList" class="summary-list">
+          No categories added yet.
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- DAILY TASK SECTION
+    <section class="panel task-panel" id="tasks">
+
+      <div class="section-heading">
+        <div>
+          <h2>My Daily Tasks</h2>
+          <p class="muted">
+            Complete your tasks and stay financially organized.
+          </p>
+        </div>
+        <span class="panel-icon">✓</span>
+      </div>
+
+      <div id="taskContainer" class="task-container">
+
+        <div class="empty-state">
+          <span>📝</span>
+          <h3>Your tasks will appear here</h3>
+          <p>
+            Select a category to manage its individual tasks.
+          </p>
+        </div>
+
+      </div>
+
+    </section> -->
+
+    <!-- ALL CATEGORY TABLE -->
+    <section class="panel category-panel">
+
+      <div class="section-heading">
+        <div>
+          <h2>All Categories</h2>
+          <p class="muted">
+            Detailed view of your allocated budgets.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+
+        <table>
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Allocated</th>
+              <th>Spent</th>
+              <th>Remaining</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody id="categoryTable">
+            <tr>
+              <td colspan="5">Loading categories...</td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+
+    </section>
+
+    <!-- ADD EXPENSE SECTION -->
+    <section class="panel" id="addExpense">
+
+      <div class="section-heading">
+        <div>
+          <h2>Add Daily Expense</h2>
+          <p class="muted">
+            Record your spending and payment method.
+          </p>
+        </div>
+        <span class="panel-icon">💸</span>
+      </div>
+
+      <form id="expenseForm">
+
+        <label for="expenseName">Expense Name</label>
+        <input
+          type="text"
+          id="expenseName"
+          name="expenseName"
+          placeholder="Example: Grocery shopping"
+          required
+        >
+
+        <label for="expenseAmount">Amount (₹)</label>
+        <input
+          type="number"
+          id="expenseAmount"
+          name="amount"
+          min="0.01"
+          step="0.01"
+          placeholder="Enter amount"
+          required
+        >
+
+        <label for="expenseCategory">Category</label>
+        <select
+          id="expenseCategory"
+          name="category"
+          required
+        >
+          <option value="">Select Category</option>
+        </select>
+
+        <label for="paymentMethod">Payment Method</label>
+        <select
+          id="paymentMethod"
+          name="paymentMethod"
+          required
+        >
+          <option value="">Select Payment Method</option>
+          <option value="Cash">Cash</option>
+          <option value="UPI">UPI</option>
+          <option value="Card">Card</option>
+          <option value="Bank Transfer">Bank Transfer</option>
+        </select>
+
+        <label for="expenseDate">Date</label>
+        <input
+          type="date"
+          id="expenseDate"
+          name="date"
+          required
+        >
+
+        <label for="expenseDescription">Description</label>
+        <input
+          type="text"
+          id="expenseDescription"
+          name="description"
+          placeholder="Optional description"
+        >
+
+        <button type="submit" class="primary-btn">
+          + Add Expense
+        </button>
+
+      </form>
+
+      <p id="expenseMessage" aria-live="polite"></p>
+
+    </section>
+
+    <!-- RECENT TRANSACTIONS -->
+    <section class="panel" id="transactions">
+
+      <div class="section-heading">
+        <div>
+          <h2>Recent Transactions</h2>
+          <p class="muted">
+            Keep track of your latest spending activities.
+          </p>
+        </div>
+      </div>
+
+      <div id="transactionList" class="transaction-list">
+
+        <div class="empty-state">
+          <span>💳</span>
+          <p>No transactions recorded yet.</p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <p>© 2026 SpendWise | Daily Spending Organizer</p>
+      <p>Spend wisely. Save happily. 💚</p>
+    </footer>
+
+  </main>
+
+</div>
+
+<!-- DASHBOARD JAVASCRIPT -->
+<script src="script.js"></script>
+
+<!-- LOGOUT FUNCTION -->
+<script>
+  function logout() {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+
+    window.location.replace("login.html");
+  }
+</script>
+
+</body>
+</html>
